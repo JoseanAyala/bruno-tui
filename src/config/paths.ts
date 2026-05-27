@@ -7,6 +7,12 @@ export function configDir(): string {
   return path.join(base, "bruno-tui");
 }
 
-export function bookmarksFile(): string { return path.join(configDir(), "bookmarks.json"); }
-export function configFile(): string { return path.join(configDir(), "config.json"); }
-export function logFile(): string { return path.join(configDir(), "log.txt"); }
+export function bookmarksFile(): string {
+  return path.join(configDir(), "bookmarks.json");
+}
+export function configFile(): string {
+  return path.join(configDir(), "config.json");
+}
+export function logFile(): string {
+  return path.join(configDir(), "log.txt");
+}

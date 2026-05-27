@@ -5,7 +5,9 @@ import path from "node:path";
 
 describe("config/paths", () => {
   const originalXdg = process.env.XDG_CONFIG_HOME;
-  beforeEach(() => { delete process.env.XDG_CONFIG_HOME; });
+  beforeEach(() => {
+    delete process.env.XDG_CONFIG_HOME;
+  });
   afterEach(() => {
     if (originalXdg === undefined) delete process.env.XDG_CONFIG_HOME;
     else process.env.XDG_CONFIG_HOME = originalXdg;

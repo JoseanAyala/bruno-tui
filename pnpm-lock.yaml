@@ -17,9 +17,15 @@ importers:
       '@usebruno/filestore':
         specifier: 0.9.0
         version: 0.9.0
+      '@usebruno/js':
+        specifier: 0.48.0
+        version: 0.48.0(debug@4.4.3)
       '@usebruno/lang':
         specifier: ^0.36.0
         version: 0.36.0
+      '@usebruno/requests':
+        specifier: 0.17.0
+        version: 0.17.0
       '@usebruno/schema-types':
         specifier: 0.4.0
         version: 0.4.0

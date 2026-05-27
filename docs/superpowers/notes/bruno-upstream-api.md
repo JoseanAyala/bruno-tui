@@ -3,10 +3,10 @@
 Packages installed directly (versions pinned by pnpm):
 - `@usebruno/lang@0.36.0`
 - `@usebruno/cli@3.4.2`
+- `@usebruno/filestore@0.9.0` (added as explicit dep — we import from it directly, do not rely on it being transitive)
+- `@usebruno/common@0.22.0` (added as explicit dep — we import from `@usebruno/common/runner` directly)
 
-Transitive Bruno packages pulled in via the CLI (available for import):
-- `@usebruno/common@0.22.0` (ships `.d.ts` — runner result/summary types live here)
-- `@usebruno/filestore@0.9.0` (ships `.d.ts` — higher-level parse/stringify wrappers)
+Transitive Bruno packages pulled in via the CLI (available for import but NOT pinned by us — relying on them is risky):
 - `@usebruno/converters@0.20.0`
 - `@usebruno/js@0.48.0` (script/test runtimes)
 - `@usebruno/requests@0.17.0` (axios setup, proxy, OAuth1, CA certs, `initializeShellEnv`)
@@ -77,9 +77,32 @@ Transitive Bruno packages pulled in via the CLI (available for import):
   - Cancellation: pre-compute requests, check an `AbortSignal` between each, and reject the in-flight axios call by setting a `signal` on the prepared request OR by racing the promise against `abortPromise`. Since `runSingleRequest` does not accept a signal, the cleanest path is "abort between requests" + an axios-level timeout knob; true mid-request abort requires patching `prepareRequest`/`makeAxiosInstance` calls.
 - Run result shape (extended with our `requestedAt`): see `bruno/types.ts` in Task 17. Base type: `T_RunnerRequestExecutionResult` from `@usebruno/common/runner`. Our extension adds `requestedAt: number` (ms epoch captured before the `runSingleRequest` await).
 
+## Decision required before Task 17
+
+Task 17 wires the per-request runner. The current plan is to deep-import the unexported `runSingleRequest` from `@usebruno/cli`. This is brittle and we must pick a path before Task 17 starts.
+
+**Pick before Task 17 starts.**
+
+### Option A: Deep-import `@usebruno/cli/src/runner/run-single-request.js` (current plan)
+- Pro: Smallest amount of new code; we get the full upstream behavior (scripts, tests, assertions, vars interpolation, OAuth, axios setup) for free.
+- Risks / cons:
+  - Path is **not in the package `exports` map** — any minor bump can move/rename the file.
+  - File is **CJS-only** (`module.exports = runSingleRequest`); requires `createRequire` or `--experimental-require-module` from our ESM project.
+  - **Untyped** — no `.d.ts` for the file or its internal helpers.
+  - **12-parameter undocumented signature** — every positional argument must be reverse-engineered from `commands/run.js`.
+  - Function depends on many other internal helpers (`prepareRequest`, `interpolateVars`, `runtime` instance) that may also shift.
+  - No `AbortSignal` support; cancellation has to be layered on between requests only.
+
+### Option B: Reimplement using the lower-level building blocks
+- Build our own per-request orchestrator using the already-exposed packages: `@usebruno/filestore` (parse), `@usebruno/requests` (axios + OAuth + proxy), `@usebruno/js` (`ScriptRuntime`, `TestRuntime`, `VarsRuntime`, `AssertRuntime`), `@usebruno/common/runner` (result types + `getRunnerSummary`).
+- Pro: Stable public surfaces only; full TS types; we control cancellation (pass `AbortSignal` straight to axios) and lifecycle events natively.
+- Risks / cons:
+  - More code to write and maintain in our repo.
+  - Must manually track upstream changes to script/test phase ordering and request preparation semantics (e.g. var interpolation order, secret masking, redirect handling).
+  - Behavior parity with the official CLI is on us to keep current.
+
 ## Open follow-ups
-- Confirm whether the deep import `@usebruno/cli/src/runner/run-single-request` works under Node ESM (our project is currently CJS-friendly; verify when we wire it up in Task 12).
-- Decide whether to vendor a tiny `runSingleRequest` re-implementation instead of deep-importing — the function depends on many internal helpers (`prepareRequest`, `interpolateVars`, `runtime` instance), so deep-import is the lower-risk first cut.
+- Confirm whether the deep import `@usebruno/cli/src/runner/run-single-request` works under Node ESM (our project is currently CJS-friendly; verify when we wire it up in Task 12). Relevant only if Option A is chosen.
 - `@usebruno/common/runner` types are not `export`ed as types in the `.d.ts`. We will need `Parameters<typeof getRunnerSummary>[0][number]` (or similar `infer`-based extraction) to surface `T_RunnerRequestExecutionResult` in our public API. Alternative: file an upstream PR to mark them `export type`.
-- `@usebruno/cli`'s `run` (yargs bootstrap) is useless to us; consider whether we want to take a peer-dep on `@usebruno/cli` at all, or only on the transitive packages (`@usebruno/filestore`, `@usebruno/common`, `@usebruno/js`, `@usebruno/requests`, `@usebruno/lang`). Pinning `@usebruno/cli` guarantees compatible versions of those transitives but is otherwise dead weight.
-- No upstream `AbortSignal` support — track an issue/PR to add `signal` to `runSingleRequest` so we can cancel mid-flight cleanly.
+- `@usebruno/cli`'s `run` (yargs bootstrap) is useless to us; consider whether we want to keep `@usebruno/cli` as a dep at all once we no longer rely on its transitive packages (now that `@usebruno/filestore` and `@usebruno/common` are direct deps). Under Option B, `@usebruno/cli` becomes dead weight; under Option A, pinning it exactly is mandatory.
+- No upstream `AbortSignal` support — track an issue/PR to add `signal` to `runSingleRequest` so we can cancel mid-flight cleanly (only matters if we stay on Option A).

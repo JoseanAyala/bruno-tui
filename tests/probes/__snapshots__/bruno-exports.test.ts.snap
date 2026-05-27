@@ -8,6 +8,35 @@ exports[`upstream bruno exports > cli exports a runner-shaped surface > cli expo
 ]
 `;
 
+exports[`upstream bruno exports > common/runner exports runner support types > common/runner exports 1`] = `
+[
+  "generateHtmlReport",
+  "getRunnerSummary",
+  "walkAndMask",
+]
+`;
+
+exports[`upstream bruno exports > filestore exports parser-shaped functions > filestore exports 1`] = `
+[
+  "BruParserWorker",
+  "DEFAULT_COLLECTION_FORMAT",
+  "default",
+  "module.exports",
+  "parseCollection",
+  "parseDotEnv",
+  "parseEnvironment",
+  "parseFolder",
+  "parseRequest",
+  "parseRequestAndRedactBody",
+  "parseRequestViaWorker",
+  "stringifyCollection",
+  "stringifyEnvironment",
+  "stringifyFolder",
+  "stringifyRequest",
+  "stringifyRequestViaWorker",
+]
+`;
+
 exports[`upstream bruno exports > lang exports at least one parser-shaped function > lang exports 1`] = `
 [
   "bruToEnvJsonV2",

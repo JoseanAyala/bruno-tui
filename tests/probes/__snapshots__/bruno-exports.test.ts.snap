@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`upstream bruno exports > cli exports a runner-shaped surface > cli exports 1`] = `
+[
+  "default",
+  "module.exports",
+  "run",
+]
+`;
+
+exports[`upstream bruno exports > lang exports at least one parser-shaped function > lang exports 1`] = `
+[
+  "bruToEnvJsonV2",
+  "bruToJsonV2",
+  "collectionBruToJson",
+  "default",
+  "dotenvToJson",
+  "envJsonToBruV2",
+  "jsonToBruV2",
+  "jsonToCollectionBru",
+  "module.exports",
+]
+`;

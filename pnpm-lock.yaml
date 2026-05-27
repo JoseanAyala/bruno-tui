@@ -20,6 +20,9 @@ importers:
       '@usebruno/lang':
         specifier: ^0.36.0
         version: 0.36.0
+      '@usebruno/schema-types':
+        specifier: 0.4.0
+        version: 0.4.0
       ink:
         specifier: ^7.0.4
         version: 7.0.4(@types/react@19.2.15)(react@19.2.6)
@@ -894,6 +897,9 @@ packages:
 
   '@usebruno/requests@0.17.0':
     resolution: {integrity: sha512-U96IdjmWlpOuouW3+onsBxvCJuHptI711ziQAiKMPi/RaQAapynE3wYW95vgoCq1/EOS1FnNHGYIGb4lc07n7w==}
+
+  '@usebruno/schema-types@0.4.0':
+    resolution: {integrity: sha512-crqV6x4WyPTJhjfFoXVhkpoMYmP+TuamoK0HcJ0TpxqsVrX1JH+puyGkF6bNwoWgVEIvuI0vSOF+uhwz4b03Tw==}
 
   '@usebruno/schema@0.26.0':
     resolution: {integrity: sha512-4fVk1KJ0l/8uiewkI4FOByfcYjNDkm/I59RgnCzMyXs9rVIVfnpIj4N00VjMUTgDoS3tUfiuN/Tk0WNsgi867Q==}
@@ -3747,6 +3753,8 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
+
+  '@usebruno/schema-types@0.4.0': {}
 
   '@usebruno/schema@0.26.0':
     dependencies:

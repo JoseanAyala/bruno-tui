@@ -13,7 +13,8 @@ describe("events/bus", () => {
 
   it("supports multiple subscribers and unsubscribe", () => {
     const bus = createBus();
-    let a = 0, b = 0;
+    let a = 0,
+      b = 0;
     const offA = bus.on("done", () => a++);
     bus.on("done", () => b++);
     bus.emit("done", { requestId: "x", result: {} });
@@ -25,7 +26,9 @@ describe("events/bus", () => {
 
   it("does not throw if a listener throws", () => {
     const bus = createBus();
-    bus.on("error", () => { throw new Error("boom"); });
+    bus.on("error", () => {
+      throw new Error("boom");
+    });
     expect(() => bus.emit("error", { requestId: "x", message: "m" })).not.toThrow();
   });
 });

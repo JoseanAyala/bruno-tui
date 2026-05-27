@@ -50,10 +50,8 @@ export const useStore = create<AppState>((set) => ({
   selectRequest: (id) => set({ selectedRequestId: id }),
   setCollection: (c, envs) => set({ collection: c, environments: envs }),
   setActiveEnv: (name) => set({ activeEnv: name }),
-  setRunStatus: (id, status) =>
-    set((prev) => ({ runs: { ...prev.runs, [id]: status } })),
-  setResponse: (id, result) =>
-    set((prev) => ({ responses: { ...prev.responses, [id]: result } })),
+  setRunStatus: (id, status) => set((prev) => ({ runs: { ...prev.runs, [id]: status } })),
+  setResponse: (id, result) => set((prev) => ({ responses: { ...prev.responses, [id]: result } })),
 }));
 
 export function resetStore(): void {

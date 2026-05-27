@@ -3,7 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import fs from "node:fs/promises";
 import { readSettings, defaultSettings } from "../../../src/config/settings.js";
-
 describe("config/settings", () => {
   beforeEach(async () => {
     const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "btui-"));

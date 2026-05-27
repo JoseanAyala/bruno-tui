@@ -1,12 +1,12 @@
 export type LifecyclePayloads = {
-  "pre-script:start":    { requestId: string };
-  "pre-script:done":     { requestId: string };
-  "request:sent":        { requestId: string };
-  "response:received":   { requestId: string; ms: number };
-  "tests:start":         { requestId: string; count: number };
-  "tests:done":          { requestId: string; passed: number; failed: number };
-  "done":                { requestId: string; result: unknown };
-  "error":               { requestId: string; message: string };
+  "pre-script:start": { requestId: string };
+  "pre-script:done": { requestId: string };
+  "request:sent": { requestId: string };
+  "response:received": { requestId: string; ms: number };
+  "tests:start": { requestId: string; count: number };
+  "tests:done": { requestId: string; passed: number; failed: number };
+  done: { requestId: string; result: unknown };
+  error: { requestId: string; message: string };
 };
 
 type EventKey = keyof LifecyclePayloads;
@@ -22,7 +22,10 @@ export function createBus(): Bus {
   return {
     on(key, handler) {
       let set = listeners.get(key);
-      if (!set) { set = new Set(); listeners.set(key, set); }
+      if (!set) {
+        set = new Set();
+        listeners.set(key, set);
+      }
       const fn = handler as (p: unknown) => void;
       set.add(fn);
       return () => set!.delete(fn);
@@ -31,7 +34,11 @@ export function createBus(): Bus {
       const set = listeners.get(key);
       if (!set) return;
       for (const fn of set) {
-        try { fn(payload); } catch { /* swallow per spec — listeners must not break each other */ }
+        try {
+          fn(payload);
+        } catch {
+          /* swallow per spec — listeners must not break each other */
+        }
       }
     },
   };

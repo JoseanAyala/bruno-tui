@@ -10,7 +10,9 @@ export async function findCollection(startDir: string): Promise<string | null> {
     try {
       await fs.access(candidate);
       return dir;
-    } catch { /* not here, keep walking */ }
+    } catch {
+      /* not here, keep walking */
+    }
     const parent = path.dirname(dir);
     if (parent === dir) return null;
     dir = parent;

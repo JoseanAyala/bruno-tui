@@ -1,0 +1,29 @@
+import { Box, Text } from "ink";
+import { useStore } from "../state/store.js";
+
+function Placeholder({ name }: { name: string }) {
+  return (
+    <Box flexDirection="column" padding={1} flexGrow={1}>
+      <Text>Screen: {name}</Text>
+      <Text dimColor>not implemented yet</Text>
+    </Box>
+  );
+}
+
+export function ScreenHost() {
+  const active = useStore((s) => s.activeScreen);
+  switch (active) {
+    case "collections":
+      return <Placeholder name="Collections" />;
+    case "request":
+      return <Placeholder name="Request" />;
+    case "response":
+      return <Placeholder name="Response" />;
+    case "runner":
+      return <Placeholder name="Runner (Phase 5)" />;
+    case "env":
+      return <Placeholder name="Env" />;
+    default:
+      return null;
+  }
+}

@@ -1,6 +1,7 @@
 import { Box, Text } from "ink";
 import { useStore } from "../state/store.js";
 import { CollectionsScreen } from "./Collections/CollectionsScreen.js";
+import { RequestScreen } from "./Request/RequestScreen.js";
 
 function Placeholder({ name }: { name: string }) {
   return (
@@ -17,7 +18,7 @@ export function ScreenHost() {
     case "collections":
       return <CollectionsScreen />;
     case "request":
-      return <Placeholder name="Request" />;
+      return <RequestScreen />;
     case "response":
       return <Placeholder name="Response" />;
     case "runner":

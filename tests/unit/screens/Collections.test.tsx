@@ -1,11 +1,20 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render } from "ink-testing-library";
+import os from "node:os";
+import path from "node:path";
+import fs from "node:fs/promises";
 import { useStore, resetStore } from "../../../src/state/store.js";
 import { CollectionsScreen } from "../../../src/screens/Collections/CollectionsScreen.js";
 import type { BruRequest } from "../../../src/bruno/types.js";
 
 describe("CollectionsScreen", () => {
-  beforeEach(() => resetStore());
+  beforeEach(async () => {
+    resetStore();
+    // Isolate XDG_CONFIG_HOME so BookmarksLauncher reads an empty dir rather
+    // than the user's real bookmarks file.
+    const tmp = await fs.mkdtemp(path.join(os.tmpdir(), "btui-collscreen-"));
+    process.env.XDG_CONFIG_HOME = tmp;
+  });
 
   it("renders bookmarks launcher when no collection", async () => {
     const { lastFrame } = render(<CollectionsScreen />);

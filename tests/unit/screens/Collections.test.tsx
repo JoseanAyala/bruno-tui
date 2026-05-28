@@ -7,9 +7,10 @@ import type { BruRequest } from "../../../src/bruno/types.js";
 describe("CollectionsScreen", () => {
   beforeEach(() => resetStore());
 
-  it("renders empty state when no collection", () => {
+  it("renders bookmarks launcher when no collection", async () => {
     const { lastFrame } = render(<CollectionsScreen />);
-    expect(lastFrame()).toContain("No collection loaded.");
+    await new Promise((r) => setTimeout(r, 10));
+    expect(lastFrame()).toMatch(/No bookmarks yet\.|Loading bookmarks/);
   });
 
   it("renders folders and requests when collection is loaded", () => {

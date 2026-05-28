@@ -3,6 +3,7 @@ import { Box, Text, useInput } from "ink";
 import { useStore } from "../../state/store.js";
 import { Tree, type TreeItem } from "../../ui/Tree.js";
 import type { TreeNode } from "../../bruno/collection.js";
+import { BookmarksLauncher } from "./BookmarksLauncher.js";
 
 function toTreeItems(nodes: TreeNode[]): TreeItem<TreeNode>[] {
   return nodes.map((n) => {
@@ -63,14 +64,7 @@ export function CollectionsScreen() {
     }
   });
 
-  if (!collection) {
-    return (
-      <Box padding={1} flexDirection="column">
-        <Text>No collection loaded.</Text>
-        <Text dimColor>Run bruno-tui from a folder with bruno.json, or pass a path.</Text>
-      </Box>
-    );
-  }
+  if (!collection) return <BookmarksLauncher />;
 
   return (
     <Box padding={1} flexDirection="column">

@@ -1,0 +1,8 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ui/Tree > renders nested items with expand markers 1`] = `
+"▼ auth
+    login
+    refresh
+▶ users"
+`;

@@ -1,6 +1,7 @@
 import { Box, Text } from "ink";
 import { useStore } from "../state/store.js";
 import { CollectionsScreen } from "./Collections/CollectionsScreen.js";
+import { EnvScreen } from "./Env/EnvScreen.js";
 import { RequestScreen } from "./Request/RequestScreen.js";
 import { ResponseScreen } from "./Response/ResponseScreen.js";
 
@@ -25,7 +26,7 @@ export function ScreenHost() {
     case "runner":
       return <Placeholder name="Runner (Phase 5)" />;
     case "env":
-      return <Placeholder name="Env" />;
+      return <EnvScreen />;
     default:
       return null;
   }
